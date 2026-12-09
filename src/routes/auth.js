@@ -8,10 +8,11 @@ const { requireAuth } = require('../middleware/auth');
 
 const router = Router();
 const cookieName = 'eldera_session';
+const isProduction = process.env.NODE_ENV === 'production';
 const cookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax',
+  secure: isProduction,
+  sameSite: isProduction ? 'none' : 'lax',
   path: '/',
   maxAge: 24 * 60 * 60 * 1000
 };
@@ -87,8 +88,8 @@ router.get('/me', requireAuth, (req, res) => res.json({ user: publicUser(req.use
 router.post('/logout', (req, res) => {
   res.clearCookie(cookieName, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax',
     path: '/'
   });
   return res.json({ message: 'Signed out.' });
