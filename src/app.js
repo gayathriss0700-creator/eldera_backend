@@ -11,7 +11,7 @@ const readingRoutes = require('./routes/readings');
 const reminderRoutes = require('./routes/reminders');
 
 const app = express();
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://127.0.0.1:5173,http://localhost:5174,https://elderafrontend.vercel.app')
+const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://127.0.0.1:5173,http://localhost:5174,https://elderafrontend.vercel.app/')
   .split(',')
   .map(origin => origin.trim())
   .filter(Boolean);
