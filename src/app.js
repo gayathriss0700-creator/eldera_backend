@@ -20,7 +20,8 @@ app.disable('x-powered-by');
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    const vercelPreview = /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin || '');
+    if (!origin || allowedOrigins.includes(origin) || vercelPreview) return callback(null, true);
     return callback(new Error('This origin is not allowed by the API CORS policy.'));
   },
   credentials: true

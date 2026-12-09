@@ -9,7 +9,12 @@ async function requireAuth(req, res, next) {
   try {
     payload = jwt.verify(token, process.env.JWT_SECRET);
   } catch {
-    res.clearCookie('eldera_session', { httpOnly: true, sameSite: 'lax', path: '/' });
+    res.clearCookie('eldera_session', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+      path: '/'
+    });
     return res.status(401).json({ error: 'Your session has expired. Please sign in again.' });
   }
 
